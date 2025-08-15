@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuraGlass: Experience Beyond Vision</title>
+    <meta name="description" content="Immerse yourself in new realities with NeuraGlass ultra-light VR glasses. Futuristic design, unparalleled clarity, and seamless interaction.">
+    <meta name="keywords" content="VR glasses, virtual reality, augmented reality, lightweight VR, future tech, NeuraGlass">
+    <meta name="author" content="ProSite Architect">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.neuraglass.com/">
+    <meta property="og:title" content="NeuraGlass: Experience Beyond Vision">
+    <meta property="og:description" content="Immerse yourself in new realities with NeuraGlass ultra-light VR glasses. Futuristic design, unparalleled clarity, and seamless interaction.">
+    <meta property="og:image" content="https://placehold.co/1200x630/0A0A0A/4F46E5/png?text=NeuraGlass+Hero">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.neuraglass.com/">
+    <meta property="twitter:title" content="NeuraGlass: Experience Beyond Vision">
+    <meta property="twitter:description" content="Immerse yourself in new realities with NeuraGlass ultra-light VR glasses. Futuristic design, unparalleled clarity, and seamless interaction.">
+    <meta property="twitter:image" content="https://placehold.co/1200x675/0A0A0A/4F46E5/png?text=NeuraGlass+Hero">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👓</text></svg>" type="image/svg+xml">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --neon-blue: #00FFFF;
+            --neon-purple: #FF00FF;
+            --dark-bg: #0A0A0A;
+            --text-color: #E0E0E0;
+            --accent-color: #6D28D9; /* purple-700 */
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Custom glow effect for text */
+        .text-neon-glow {
+            text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue), 0 0 15px var(--neon-blue);
+        }
+
+        /* Custom glow effect for elements */
+        .glow-effect {
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.4), 0 0 20px rgba(0, 255, 255, 0.2), 0 0 30px rgba(0, 255, 255, 0.1);
+        }
+        .btn-primary {
+            @apply bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-bold py-3 px-8 rounded-full transition duration-300 ease-in-out transform hover:scale-105 hover:shadow-lg;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5), 0 0 25px rgba(128, 0, 128, 0.5);
+        }
+
+        /* Scroll reveal animations */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .scroll-reveal {
+                transition: none !important;
+                transform: none !important;
+            }
+        }
+
+        /* FAQ Accordion */
+        .faq-question {
+            cursor: pointer;
+            @apply flex justify-between items-center py-4 px-6 bg-gray-900 rounded-md mb-2 transition-all duration-300;
+        }
+        .faq-question:hover {
+            @apply bg-gray-800;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+            @apply px-6 text-gray-400;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 200px; /* Adjust based on content */
+            @apply pb-4;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-dark-bg text-text-color overflow-x-hidden">
+
+    <header class="absolute top-0 left-0 right-0 z-10 p-6 flex justify-between items-center">
+        <div class="text-3xl font-extrabold text-white text-neon-glow">NeuraGlass</div>
+        <nav>
+            <ul class="flex space-x-6 text-lg">
+                <li><a href="#features" class="hover:text-cyan-400 transition-colors">Features</a></li>
+                <li><a href="#tech-specs" class="hover:text-cyan-400 transition-colors">Specs</a></li>
+                <li><a href="#testimonials" class="hover:text-cyan-400 transition-colors">Testimonials</a></li>
+                <li><a href="#pricing" class="hover:text-cyan-400 transition-colors">Pricing</a></li>
+                <li><a href="#faq" class="hover:text-cyan-400 transition-colors">FAQ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative w-full h-screen flex flex-col justify-center items-center text-center overflow-hidden">
+        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full z-0"></canvas>
+        <div class="relative z-10 px-4">
+            <h1 class="text-6xl md:text-8xl font-extrabold leading-tight text-white mb-6 text-neon-glow scroll-reveal">
+                Experience Beyond <br class="hidden md:block"> Visual Reality
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-10 scroll-reveal" style="transition-delay: 0.2s;">
+                NeuraGlass: Ultra-light VR glasses for seamless immersion.
+            </p>
+            <a href="#pricing" class="btn-primary scroll-reveal" style="transition-delay: 0.4s;">
+                Get Yours Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 md:py-32 bg-gray-950 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-5xl font-bold mb-16 text-cyan-400 scroll-reveal">Revolutionary Features</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="bg-gray-900 rounded-xl p-8 transform hover:scale-105 transition-all duration-300 glow-effect scroll-reveal">
+                    <div class="text-6xl mb-4 text-purple-400">⚡</div>
+                    <h3 class="text-3xl font-bold mb-4">Unparalleled Clarity</h3>
+                    <p class="text-gray-400">Experience stunning 8K resolution in each eye, bringing virtual worlds to life with breathtaking detail and vibrant colors.</p>
+                </div>
+                <div class="bg-gray-900 rounded-xl p-8 transform hover:scale-105 transition-all duration-300 glow-effect scroll-reveal" style="transition-delay: 0.2s;">
+                    <div class="text-6xl mb-4 text-cyan-400">✨</div>
+                    <h3 class="text-3xl font-bold mb-4">Feather-Light Design</h3>
+                    <p class="text-gray-400">Weighing less than a standard smartphone, NeuraGlass ensures maximum comfort for extended virtual journeys.</p>
+                </div>
+                <div class="bg-gray-900 rounded-xl p-8 transform hover:scale-105 transition-all duration-300 glow-effect scroll-reveal" style="transition-delay: 0.4s;">
+                    <div class="text-6xl mb-4 text-red-400">🔮</div>
+                    <h3 class="text-3xl font-bold mb-4">Intuitive Interaction</h3>
+                    <p class="text-gray-400">Seamless eye-tracking and gesture controls make navigating virtual environments effortless and natural.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Specs Section -->
+    <section id="tech-specs" class="py-20 md:py-32 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-5xl font-bold mb-16 text-purple-400 scroll-reveal">Cutting-Edge Specifications</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
+                <div class="bg-gray-900 p-6 rounded-lg glow-effect scroll-reveal">
+                    <h3 class="text-2xl font-semibold mb-2 text-cyan-300">Display</h3>
+                    <ul class="list-disc list-inside text-gray-300">
+                        <li>Dual Micro-OLED, 8K per eye</li>
+                        <li>120Hz Refresh Rate</li>
+                        <li>140° Field of View</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-900 p-6 rounded-lg glow-effect scroll-reveal" style="transition-delay: 0.1s;">
+                    <h3 class="text-2xl font-semibold mb-2 text-purple-300">Optics</h3>
+                    <ul class="list-disc list-inside text-gray-300">
+                        <li>Custom Pancake Lenses</li>
+                        <li>Automated IPD Adjustment</li>
+                        <li>Integrated Diopter Correction</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-900 p-6 rounded-lg glow-effect scroll-reveal" style="transition-delay: 0.2s;">
+                    <h3 class="text-2xl font-semibold mb-2 text-red-300">Sensors</h3>
+                    <ul class="list-disc list-inside text-gray-300">
+                        <li>Advanced Eye Tracking</li>
+                        <li>Hand Gesture Recognition</li>
+                        <li>Environmental Awareness (Passthrough)</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-900 p-6 rounded-lg glow-effect scroll-reveal" style="transition-delay: 0.3s;">
+                    <h3 class="text-2xl font-semibold mb-2 text-green-300">Audio</h3>
+                    <ul class="list-disc list-inside text-gray-300">
+                        <li>Integrated Spatial Audio</li>
+                        <li>Dual Noise-Cancelling Mics</li>
+                        <li>3.5mm Jack for External Audio</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-900 p-6 rounded-lg glow-effect scroll-reveal" style="transition-delay: 0.4s;">
+                    <h3 class="text-2xl font-semibold mb-2 text-yellow-300">Connectivity</h3>
+                    <ul class="list-disc list-inside text-gray-300">
+                        <li>Wi-Fi 6E, Bluetooth 5.3</li>
+                        <li>USB-C with DisplayPort</li>
+                        <li>Proprietary High-Speed Port</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-900 p-6 rounded-lg glow-effect scroll-reveal" style="transition-delay: 0.5s;">
+                    <h3 class="text-2xl font-semibold mb-2 text-blue-300">Battery & Weight</h3>
+                    <ul class="list-disc list-inside text-gray-300">
+                        <li>5000 mAh, 4-6 Hrs Battery Life</li>
+                        <li>Fast Charging Support</li>
+                        <li>Weight: ~250g (8.8oz)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 md:py-32 bg-gray-950 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-5xl font-bold mb-16 text-cyan-400 scroll-reveal">What Our Users Say</h2>
+            <div class="relative px-4"> <!-- Added px-4 for spacing -->
+                <div id="testimonial-carousel" class="overflow-hidden">
+                    <div class="flex transition-transform duration-700 ease-in-out" id="testimonial-track">
+                        <!-- Testimonial 1 -->
+                        <div class="flex-shrink-0 w-full p-8 bg-gray-900 rounded-xl glow-effect text-center scroll-reveal">
+                            <p class="text-xl italic mb-6 text-gray-300">"NeuraGlass completely changed my perception of VR. It's so light, I forget I'm wearing it, and the visuals are out of this world!"</p>
+                            <p class="font-bold text-lg text-white">- Alex P. <span class="text-gray-400">| Tech Enthusiast</span></p>
+                        </div>
+                        <!-- Testimonial 2 -->
+                        <div class="flex-shrink-0 w-full p-8 bg-gray-900 rounded-xl glow-effect text-center scroll-reveal">
+                            <p class="text-xl italic mb-6 text-gray-300">"As a developer, the clarity and tracking fidelity of NeuraGlass are game-changers. It's truly a next-gen device."</p>
+                            <p class="font-bold text-lg text-white">- Dr. Lena S. <span class="text-gray-400">| XR Developer</span></p>
+                        </div>
+                        <!-- Testimonial 3 -->
+                        <div class="flex-shrink-0 w-full p-8 bg-gray-900 rounded-xl glow-effect text-center scroll-reveal">
+                            <p class="text-xl italic mb-6 text-gray-300">"I've tried many VR headsets, but NeuraGlass stands alone. The comfort and immersion are simply unmatched."</p>
+                            <p class="font-bold text-lg text-white">- Maya R. <span class="text-gray-400">| Gamer & Creator</span></p>
+                        </div>
+                    </div>
+                </div>
+                <button class="absolute top-1/2 left-0 -translate-y-1/2 bg-gray-700 p-3 rounded-full text-white hover:bg-gray-600 transition" id="prev-testimonial">
+                    &#10094;
+                </button>
+                <button class="absolute top-1/2 right-0 -translate-y-1/2 bg-gray-700 p-3 rounded-full text-white hover:bg-gray-600 transition" id="next-testimonial">
+                    &#10095;
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 md:py-32 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-5xl font-bold mb-16 text-purple-400 scroll-reveal">Choose Your Immersion</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Tier 1 -->
+                <div class="bg-gray-900 rounded-xl p-8 glow-effect scroll-reveal">
+                    <h3 class="text-3xl font-bold text-cyan-400 mb-4">NeuraGlass Core</h3>
+                    <p class="text-gray-400 mb-6">Essential VR Experience</p>
+                    <p class="text-6xl font-extrabold text-white mb-8">$1299</p>
+                    <ul class="text-left mb-8 space-y-3 text-gray-300">
+                        <li class="flex items-center"><span class="text-green-400 mr-2">✔</span> 8K Per Eye Display</li>
+                        <li class="flex items-center"><span class="text-green-400 mr-2">✔</span> Feather-Light Design</li>
+                        <li class="flex items-center"><span class="text-green-400 mr-2">✔</span> Basic Eye-Tracking</li>
+                        <li class="flex items-center text-gray-500"><span class="text-red-400 mr-2">✖</span> Advanced Hand Tracking</li>
+                        <li class="flex items-center text-gray-500"><span class="text-red-400 mr-2">✖</span> Spatial Audio Pro</li>
+                    </ul>
+                    <a href="#" class="btn-primary w-full block text-center">Select Core</a>
+                </div>
+
+                <!-- Tier 2 (Recommended) -->
+                <div class="bg-gradient-to-br from-purple-900 to-gray-900 rounded-xl p-8 border-2 border-purple-500 relative overflow-hidden transform scale-105 glow-effect scroll-reveal" style="transition-delay: 0.2s;">
+                    <div class="absolute top-0 right-0 bg-purple-500 text-white text-sm font-bold px-4 py-1 rounded-bl-lg">RECOMMENDED</div>
+                    <h3 class="text-3xl font-bold text-purple-400 mb-4">NeuraGlass Pro</h3>
+                    <p class="text-gray-400 mb-6">Enhanced Immersion & Control</p>
+                    <p class="text-6xl font-extrabold text-white mb-8">$1799</p>
+                    <ul class="text-left mb-8 space-y-3 text-gray-300">
+                        <li class="flex items-center"><span class="text-green-400 mr-2">✔</span> All Core Features</li>
+                        <li class="flex items-center"><span class="text-green-400 mr-2">✔</span> Advanced Eye-Tracking</li>
+                        <li class="flex items-center"><span class="text-green-400 mr-2">✔</span> Hand Gesture Recognition</li>
+                        <li class="flex items-center"><span class="text-green-400 mr-2">✔</span> Spatial Audio Pro</li>
+                        <li class="flex items-center text-gray-500"><span class="text-red-400 mr-2">✖</span> Extended Battery Pack</li>
+                    </ul>
+                    <a href="#" class="btn-primary w-full block text-center">Select Pro</a>
+                </div>
+
+                <!-- Tier 3 -->
+                <div class="bg-gray-900 rounded-xl p-8 glow-effect scroll-reveal" style="transition-delay: 0.4s;">
+                    <h3 class="text-3xl font-bold text-cyan-400 mb-4">NeuraGlass Elite</h3>
+                    <p class="text-gray-400 mb-6">Ultimate VR Powerhouse</p>
+                    <p class="text-6xl font-extrabold text-white mb-8">$2499</p>
+                    <ul class="text-left mb-8 space-y-3 text-gray-300">
+                        <li class="flex items-center"><span class="text-green-400 mr-2">✔</span> All Pro Features</li>
+                        <li class="flex items-center"><span class="text-green-400 mr-2">✔</span> Integrated Diopter Correction</li>
+                        <li class="flex items-center"><span class="text-green-400 mr-2">✔</span> Environmental Passthrough</li>
+                        <li class="flex items-center"><span class="text-green-400 mr-2">✔</span> Extended Battery Pack</li>
+                        <li class="flex items-center"><span class="text-green-400 mr-2">✔</span> Premium Carry Case</li>
+                    </ul>
+                    <a href="#" class="btn-primary w-full block text-center">Select Elite</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 md:py-32 bg-gray-950 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-5xl font-bold text-center mb-16 text-cyan-400 scroll-reveal">Frequently Asked Questions</h2>
+            <div class="space-y-4">
+                <div class="faq-item scroll-reveal">
+                    <div class="faq-question">
+                        <h3 class="text-xl font-semibold text-white">What devices are compatible with NeuraGlass?</h3>
+                        <span class="faq-icon text-white text-2xl">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="py-2">NeuraGlass is designed to be compatible with a wide range of devices including most modern PCs, Macs, and select mobile devices via USB-C or Wi-Fi 6E. A detailed compatibility list is available in the user manual.</p>
+                    </div>
+                </div>
+                <div class="faq-item scroll-reveal" style="transition-delay: 0.1s;">
+                    <div class="faq-question">
+                        <h3 class="text-xl font-semibold text-white">How long does the battery last?</h3>
+                        <span class="faq-icon text-white text-2xl">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="py-2">The NeuraGlass features a high-capacity 5000 mAh battery providing 4-6 hours of continuous use, depending on the application and settings. It also supports fast charging for quick power-ups.</p>
+                    </div>
+                </div>
+                <div class="faq-item scroll-reveal" style="transition-delay: 0.2s;">
+                    <div class="faq-question">
+                        <h3 class="text-xl font-semibold text-white">Can I wear my prescription glasses with NeuraGlass?</h3>
+                        <span class="faq-icon text-white text-2xl">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="py-2">While NeuraGlass is designed with integrated diopter correction for minor vision impairments, we generally recommend using contact lenses for the most comfortable experience. However, its spacious design may accommodate some smaller prescription glasses.</p>
+                    </div>
+                </div>
+                <div class="faq-item scroll-reveal" style="transition-delay: 0.3s;">
+                    <div class="faq-question">
+                        <h3 class="text-xl font-semibold text-white">What kind of content can I experience?</h3>
+                        <span class="faq-icon text-white text-2xl">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="py-2">NeuraGlass supports a vast library of VR content, including games, immersive films, educational simulations, and productivity applications. It's compatible with popular VR platforms and streaming services.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-10 px-4 text-center text-gray-400">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="text-2xl font-bold text-white text-neon-glow mb-4 md:mb-0">NeuraGlass</div>
+                <div class="flex space-x-6">
+                    <a href="#features" class="hover:text-white transition-colors">Features</a>
+                    <a href="#tech-specs" class="hover:text-white transition-colors">Specs</a>
+                    <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+                    <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+                </div>
+            </div>
+            <p>&copy; 2023 NeuraGlass. All rights reserved. | <a href="#" class="hover:underline">Privacy Policy</a> | <a href="#" class="hover:underline">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <!-- Three.js and other scripts -->
+    <script async src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Scroll Reveal Animation
+        const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        const observerOptions = {
+            threshold: 0.1 // When 10% of the item is visible
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (!prefersReducedMotion) {
+                        entry.target.classList.add('visible');
+                    } else {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'none';
+                    }
+                    observer.unobserve(entry.target); // Unobserve once visible
+                }
+            });
+        }, observerOptions);
+
+        scrollRevealElements.forEach(el => {
+            observer.observe(el);
+        });
+
+        // Testimonial Carousel
+        const testimonialTrack = document.getElementById('testimonial-track');
+        const prevButton = document.getElementById('prev-testimonial');
+        const nextButton = document.getElementById('next-testimonial');
+        const testimonials = Array.from(testimonialTrack.children);
+        let currentIndex = 0;
+
+        function updateCarousel() {
+            // Get the true width of a single slide including its margins
+            const slideWidth = testimonials[0].getBoundingClientRect().width;
+            testimonialTrack.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+        }
+
+        prevButton.addEventListener('click', () => {
+            currentIndex = (currentIndex === 0) ? testimonials.length - 1 : currentIndex - 1;
+            updateCarousel();
+        });
+
+        nextButton.addEventListener('click', () => {
+            currentIndex = (currentIndex === testimonials.length - 1) ? 0 : currentIndex + 1;
+            updateCarousel();
+        });
+
+        window.addEventListener('resize', updateCarousel);
+        // Initialize carousel position on load
+        window.addEventListener('load', () => {
+            updateCarousel();
+            // Testimonial carousel auto-advance
+            if (!prefersReducedMotion) {
+                setInterval(() => {
+                    currentIndex = (currentIndex === testimonials.length - 1) ? 0 : currentIndex + 1;
+                    updateCarousel();
+                }, 5000); // Change testimonial every 5 seconds
+            }
+        });
+
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+
+                // Close all other active items
+                document.querySelectorAll('.faq-item.active').forEach(activeItem => {
+                    if (activeItem !== item) {
+                        activeItem.classList.remove('active');
+                    }
+                });
+
+                // Toggle current item
+                item.classList.toggle('active', !isActive);
+            });
+        });
+
+
+        // Three.js Scene for Hero
+        window.addEventListener('load', () => {
+            if (typeof THREE === 'undefined') {
+                console.warn("Three.js not loaded. Skipping 3D hero animation.");
+                return;
+            }
+
+            const canvas = document.getElementById('hero-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true }); // alpha for transparent background
+
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+
+            camera.position.z = 2; // Initial camera position
+
+            // Lights for subtle glow and visibility
+            const ambientLight = new THREE.AmbientLight(0x404040); // Soft white light
+            scene.add(ambientLight);
+
+            const pointLight = new THREE.PointLight(0x00ffff, 1, 100); // Cyan light for glow
+            pointLight.position.set(0, 0, 3);
+            scene.add(pointLight);
+
+            const pointLight2 = new THREE.PointLight(0xff00ff, 1, 100); // Magenta light for glow
+            pointLight2.position.set(0, 0, -3);
+            scene.add(pointLight2);
+
+            // Create the glasses object
+            const group = new THREE.Group();
+
+            // Lens properties
+            const lensRadius = 0.5;
+            const lensDepth = 0.1;
+            const lensSegments = 32;
+
+            // Lens 1 (left)
+            const lensGeometry1 = new THREE.CylinderGeometry(lensRadius, lensRadius, lensDepth, lensSegments);
+            const material1 = new THREE.MeshBasicMaterial({
+                color: 0x00FFFF, // Neon blue
+                transparent: true,
+                opacity: 0.2,
+                emissive: 0x00FFFF, // Emissive color for glow
+                emissiveIntensity: 0.7
+            });
+            const lens1 = new THREE.Mesh(lensGeometry1, material1);
+            lens1.rotation.x = Math.PI / 2; // Rotate to make it flat (XY plane)
+            lens1.position.x = -0.7; // Position to the left
+            group.add(lens1);
+
+            // Lens 2 (right)
+            const lensGeometry2 = new THREE.CylinderGeometry(lensRadius, lensRadius, lensDepth, lensSegments);
+            const material2 = new THREE.MeshBasicMaterial({
+                color: 0xFF00FF, // Neon magenta
+                transparent: true,
+                opacity: 0.2,
+                emissive: 0xFF00FF, // Emissive color for glow
+                emissiveIntensity: 0.7
+            });
+            const lens2 = new THREE.Mesh(lensGeometry2, material2);
+            lens2.rotation.x = Math.PI / 2; // Rotate to make it flat (XY plane)
+            lens2.position.x = 0.7; // Position to the right
+            group.add(lens2);
+
+            // Bridge
+            const bridgeWidth = 1.4; // Connects the two lenses
+            const bridgeHeight = 0.1;
+            const bridgeDepth = 0.1;
+            const bridgeGeometry = new THREE.BoxGeometry(bridgeWidth, bridgeHeight, bridgeDepth);
+            const bridgeMaterial = new THREE.MeshBasicMaterial({
+                color: 0x8A2BE2, // Blue Violet
+                emissive: 0x8A2BE2,
+                emissiveIntensity: 0.5
+            });
+            const bridge = new THREE.Mesh(bridgeGeometry, bridgeMaterial);
+            bridge.position.y = -0.2; // Slightly below center of lenses if lenses are at y=0
+            group.add(bridge);
+
+            // Add the entire group to the scene
+            scene.add(group);
+
+            // Animation Loop
+            const animate = () => {
+                requestAnimationFrame(animate);
+
+                if (!prefersReducedMotion) {
+                    group.rotation.y += 0.005;
+                    group.rotation.x += 0.002;
+                }
+
+                renderer.render(scene, camera);
+            };
+
+            animate();
+
+            // Handle Window Resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        });
+    </script>
+</body>
+</html>
